@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Build Osirus 2 (the native front end src/OsirusPlugin.cpp around the engine) into build/sdk/"sd88me - VST - Osirus"/ (arm64 only: the
+# Build Osirus 2 (the native front end src/OsirusPlugin.cpp around the engine) into build/sdk/"sd88me - VST - 0-TK-OSIRUS"/ (arm64 only: the
 # emulator's JIT has no 32-bit ARM backend). The engine archive comes from ./build.sh engine aarch64 (Docker, gcc); the front end is
 # compiled in the same image against the plugin framework headers. The 1.x wrapper build is still ./build.sh.
 #   ./build-sdk.sh            gen params, engine archive, plugin .so, folder (plugin.json, version.xml, Plugin Skins, VST/osirus/roms)
 #   ./build-sdk.sh test       tests/run.sh (ASan/UBSan, your ROM) + the builder's host_sim on a native build
-#   ./build-sdk.sh beta       the same as "Osirus 2 Beta" (uid OsrB): installs next to the release; carries your ROM
+#   ./build-sdk.sh beta       the same as "0-TK-OSIRUS 2 Beta" (uid OsrB): installs next to the release; carries your ROM
 # MPC_SDK overrides the bundled SDK. MPC_VST: mpc-vst-plugins (wrapper/engine.h). OSIRUS_ROMS: your ROM folder (default ~/roms/virus/Access Virus C (am29f040b_6v6)).
 set -euo pipefail
 roms_to() { local f; mkdir -p "$2"; for f in "$1"/*; do case "$f" in *Zone.Identifier) ;; *) cp "$f" "$2/";; esac; done; }   # Windows download marks are not ROMs
@@ -14,8 +14,8 @@ MV="${MPC_VST:-$HOME/mpc-vst-plugins}"
 [ -f "$SDK/framework/mpc_plugin.h" ] || { echo "MPC Plugin SDK header missing: $SDK/framework/mpc_plugin.h" >&2; exit 1; }
 SDK="$(cd -- "$SDK" && pwd)"
 IMAGE=osirus-a64-builder
-NAME="Osirus"; UID_="'O','s','r','S'"; UIDS=OsrS; SLUG=osirus
-if [ "${1:-}" = beta ]; then NAME="Osirus 2 Beta"; UID_="'O','s','r','B'"; UIDS=OsrB; SLUG=osirus2beta; fi
+NAME=0-TK-OSIRUS; UID_="'O','s','r','S'"; UIDS=OsrS; SLUG=osirus
+if [ "${1:-}" = beta ]; then NAME="0-TK-OSIRUS 2 Beta"; UID_="'O','s','r','B'"; UIDS=OsrB; SLUG=osirus2beta; fi
 FOLDER="build/sdk/sd88me - VST - $NAME"
 python3 tools/gen_sdk_params.py
 

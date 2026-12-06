@@ -17,7 +17,7 @@ B=build/x86; libs=""
 for l in libosirus_dsp.a virusLib/libvirusLib.a synthLib/libsynthLib.a baseLib/libbaseLib.a libresample/libresample.a dsp56kEmu/libdsp56kEmu.a dsp56kBase/libdsp56kBase.a asmjit/libasmjit.a vtuneSdk/libvtuneSdk.a; do libs="$libs $B/$l"; done
 T=build/test; mkdir -p "$T"
 S="-fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -O1 -g -std=c++17 -pthread"
-N="${OSIRUS_NAME:-Osirus}"
+N="${OSIRUS_NAME:-0-TK-OSIRUS}"
 g++ $S -Wall -Wextra -DOSIRUS_TEST -DOSIRUS_NAME="\"$N\"" -I"$SDK/framework" -I"$MV/wrapper" -Isrc -c src/OsirusPlugin.cpp -o "$T/plugin.o"
 g++ $S -DOSIRUS_EXPECT_NAME="\"$N\"" -I"$SDK/framework" -Isrc -c tests/host_test.cpp -o "$T/host_test.o"
 g++ $S -o "$T/ostest" "$T/plugin.o" "$T/host_test.o" -Wl,--start-group $libs -Wl,--end-group -ldl -lm

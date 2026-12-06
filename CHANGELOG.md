@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Plugin name
+
+- Set the MPC browser name to `0-TK-OSIRUS` in the `mpc-tk-osirus` copy. [Name and package metadata checks](docs/tests/2026-12-06-tk-plugin-name.md)
+
 ## 1.1.1
 
 - Move emulator workers onto available efficiency cores when a fourth DSP uses the spare performance core. Preserve the 1,152-frame live reserve and report an empty PCM buffer accurately from startup.

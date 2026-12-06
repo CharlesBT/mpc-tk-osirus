@@ -61,7 +61,7 @@ void osirus_song_pos(void* instance, double ppq, double bpm, int playing, int fr
 #include <vector>
 
 #ifndef OSIRUS_NAME
-#define OSIRUS_NAME "Osirus"
+#define OSIRUS_NAME "0-TK-OSIRUS"
 #endif
 #ifndef OSIRUS_UID
 #define OSIRUS_UID 'O', 's', 'r', 'S'

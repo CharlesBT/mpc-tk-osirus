@@ -1,4 +1,6 @@
-# Osirus for MPC (Gen2)
+# 0-TK-OSIRUS for Akai MPC
+
+Repository: `mpc-tk-osirus`. Choose **0-TK-OSIRUS** in the MPC plugin browser after installing the matching package.
 
 > [!NOTE]
 > **What's changed in this fork**
@@ -77,14 +79,14 @@ headroom range and cannot undo it. A keyboard on any MIDI channel plays Osirus (
 
 ## Install
 Two zips per release, both for 64-bit MPCs (MPC OS 3.x):
-- `Osirus-<version>-mpc-sdk.zip`: one plugin folder to copy into the `VST2 Plugins` folder of a drive (on a Live III, `/nvme/VST2 Plugins/`). Put your ROM in
+- `0-TK-OSIRUS-<version>-mpc-sdk.zip`: one plugin folder to copy into the `VST2 Plugins` folder of a drive (on a Live III, `/nvme/VST2 Plugins/`). Put your ROM in
   `osirus/roms/` beside the binary named by `file64` in `plugin.json`, then restart MPC.
-- `Osirus-<version>-mpc-aarch64.zip`: the installer format below, for plugins listed in `MPC.settings`. It upgrades a 0.2.x install in place.
+- `0-TK-OSIRUS-<version>-mpc-aarch64.zip`: the installer format below, for plugins listed in `MPC.settings`. It upgrades a 0.2.x install in place.
 
 | How you install it | Plugin folder | How to add your ROM |
 |---|---|---|
-| With the **OpenMPC Plugin Manager** | `sd88me - VST - Osirus/` in the Synths folder it installed to | Use its **Your ROMs and files** step: it checks each file and copies it into `osirus/roms/`. Or copy it by hand. |
-| By hand: download `Osirus-<version>-mpc-aarch64.zip` from [Releases](https://github.com/sd88me/mpc-vst-osirus/releases), unzip it, copy the folder to the device and run `sh install.sh` as root (it stops and restarts MPC and backs up `MPC.settings`; on a Live III add `-t /nvme/Synths`; the zip's `INSTALL.md` has the details) | `sd88me - VST - Osirus/` in the Synths folder you installed to, for example `/nvme/Synths/sd88me - VST - Osirus/` on a Live III | By hand: with `scp`, over USB, or with the MPC's file browser, into `osirus/roms/` (make the folder if it isn't there). |
+| With the **OpenMPC Plugin Manager** | `sd88me - VST - 0-TK-OSIRUS/` in the Synths folder it installed to | Use its **Your ROMs and files** step: it checks each file and copies it into `osirus/roms/`. Or copy it by hand. |
+| By hand: build `0-TK-OSIRUS-<version>-mpc-aarch64.zip` with the commands below, unzip it, copy the folder to the device and run `sh install.sh` as root (it stops and restarts MPC and backs up `MPC.settings`; on a Live III add `-t /nvme/Synths`; the zip's `INSTALL.md` has the details) | `sd88me - VST - 0-TK-OSIRUS/` in the Synths folder you installed to, for example `/nvme/Synths/sd88me - VST - 0-TK-OSIRUS/` on a Live III | By hand: with `scp`, over USB, or with the MPC's file browser, into `osirus/roms/` (make the folder if it isn't there). |
 
 The release has no ROM in it. Then add Osirus to a plugin track.
 
@@ -97,7 +99,7 @@ The release has no ROM in it. Then add Osirus to a plugin track.
 
 Your favourites and your own files are kept in the plugin folder on the MPC, not in your projects (a project keeps only the sound its
 track uses). Back them up before you update the plugin or MPC OS, reset the device, or move to another MPC. These are the files to keep,
-inside the plugin folder `sd88me - VST - Osirus`:
+inside the plugin folder `sd88me - VST - 0-TK-OSIRUS`:
 
 | File or folder | What it holds |
 |---|---|
@@ -112,7 +114,7 @@ It is in `VST2 Plugins` on one of the MPC's drives, or in a Synths folder (`/sdc
 depending on how Osirus was installed. Over SSH (root access), this prints its path:
 
 ```bash
-ssh root@<device-ip> 'find /sdcard /nvme /media -maxdepth 3 -type d -name "sd88me - VST - Osirus" 2>/dev/null'
+ssh root@<device-ip> 'find /sdcard /nvme /media -maxdepth 3 -type d -name "sd88me - VST - 0-TK-OSIRUS" 2>/dev/null'
 ```
 
 ### Backing up
@@ -121,7 +123,7 @@ ssh root@<device-ip> 'find /sdcard /nvme /media -maxdepth 3 -type d -name "sd88m
   plugin folder (the path above without its last part) in place of `<parent folder>`:
 
   ```bash
-  ssh root@<device-ip> 'cd "<parent folder>" && tar cf - "sd88me - VST - Osirus"' > osirus-backup.tar
+  ssh root@<device-ip> 'cd "<parent folder>" && tar cf - "sd88me - VST - 0-TK-OSIRUS"' > osirus-backup.tar
   ```
 
 ### Restoring
@@ -134,7 +136,7 @@ old folder over the new one: that would put the old version of the plugin back t
 
   ```bash
   mkdir osirus-backup && tar xf osirus-backup.tar -C osirus-backup
-  tar cf - -C "osirus-backup/sd88me - VST - Osirus" "osirus/favourites.dat" "osirus/banks" "osirus/roms" | ssh root@<device-ip> 'cd "<plugin folder>" && tar xf -'
+  tar cf - -C "osirus-backup/sd88me - VST - 0-TK-OSIRUS" "osirus/favourites.dat" "osirus/banks" "osirus/roms" | ssh root@<device-ip> 'cd "<plugin folder>" && tar xf -'
   ```
 
 Then remove Osirus from its tracks and add it again (or reopen the project), so it reads the restored files.
