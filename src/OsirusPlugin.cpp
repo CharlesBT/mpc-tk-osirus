@@ -22,6 +22,7 @@
 // still read (effSetChunk is wrapped below). The MPC hands the chunk over before the emulator has booted: the last state given is
 // kept by the engine and returned from a save until it can be applied.
 
+#include "TkDataLayout.h"
 #include "mpc_plugin.h"
 #include "pad_favourites.h"
 #include "MpcBounce.h"
@@ -40,9 +41,7 @@ void osirus_song_pos(void* instance, double ppq, double bpm, int playing, int fr
                      double hostSampleRate, double engineOffset);
 #include "params_gen.h"
 
-#include <sys/stat.h>
 #include <sys/syscall.h>
-#include <dirent.h>
 #include <linux/futex.h>
 #include <pthread.h>
 #include <unistd.h>
@@ -61,7 +60,7 @@ void osirus_song_pos(void* instance, double ppq, double bpm, int playing, int fr
 #include <vector>
 
 #ifndef OSIRUS_NAME
-#define OSIRUS_NAME "0-TK-OSIRUS"
+#define OSIRUS_NAME "OSIRUS"
 #endif
 #ifndef OSIRUS_UID
 #define OSIRUS_UID 'O', 's', 'r', 'S'
@@ -87,7 +86,7 @@ mpc::PluginInfo makeInfo()
 {
     mpc::PluginInfo i;
     i.name = OSIRUS_NAME;
-    i.vendor = "sd88me";
+    i.vendor = "TK";
     i.uniqueId = OSIRUS_FOURCC(OSIRUS_UID);
     i.version = OSIRUS_VERSION;
     i.isInstrument = true;
@@ -106,23 +105,6 @@ uint32_t fnv(const char* s)
     uint32_t h = 2166136261u;
     for (; *s; ++s) h = (h ^ (unsigned char)*s) * 16777619u;
     return h;
-}
-
-// a ROM in a roms/ folder: any file but the PUT_..._HERE.txt placeholder and readme
-bool hasRom(const std::string& dir)
-{
-    DIR* d = opendir(dir.c_str());
-    if (!d) return false;
-    bool any = false;
-    while (dirent* e = readdir(d))
-    {
-        const std::string n = e->d_name;
-        if (n == "." || n == ".." || n.rfind("PUT_", 0) == 0 || n == "readme.txt") continue;
-        any = true;
-        break;
-    }
-    closedir(d);
-    return any;
 }
 
 bool isState(const std::string& s) { return s.size() > 2 && s[0] == '{' && s.find("\"state_version\"") != std::string::npos; }
@@ -159,20 +141,7 @@ public:
         lastPos_.assign(n, -1.0f);
         textHash_.assign(n, 0u);
 
-        // The engine reads <data dir>/roms/ and keeps banks/ and favourites.dat there. As in 0.2.11 (MODULE_SUBDIR), the data dir is
-        // osirus/ next to the .so: <folder>/osirus for the catalog install (osirus.so at the folder root), <folder>/VST/osirus for the
-        // SDK folder (VST/osirus-arm64.so). MPC_PLUGIN_FOLDER (tests) is the folder.
-        const char* env = std::getenv("MPC_PLUGIN_FOLDER");
-        const std::string lib = mpc::detail::libraryPath();
-        const std::string soDir = lib.empty() ? mpc::detail::computePluginFolder() : mpc::detail::parentOf(mpc::detail::normaliseSlashes(lib));
-        dataDir_ = (env && env[0] ? std::string(env) + "/VST" : soDir) + "/osirus";
-        // a folder whose ROM sits in the other layout's place (an SDK folder copied over a catalog install, or the reverse): use that
-        if (!(env && env[0]) && !hasRom(dataDir_ + "/roms"))
-        {
-            const std::string folder = mpc::detail::computePluginFolder();
-            for (const std::string& old : {folder + "/osirus", folder + "/VST/osirus"})
-                if (old != dataDir_ && hasRom(old + "/roms")) { dataDir_ = old; break; }
-        }
+        dataDir_ = tk_data::instrumentData(mpc::detail::computePluginFolder(), "osirus");
         eng_ = mpc_engine();
         inst_ = eng_->create(dataDir_.c_str());
         tracePerformance_ = inst_ && osirus_performance_trace_enabled(inst_);

@@ -47,7 +47,7 @@ ENGINE: ROM/STATUS/STATS + PANIC + INIT PATCH, OUTPUT knobs), BANKS (bank list 1
 LFO 3 / ARP, MOD (slots 4-6 only with `rom_bc:Yes`), FX 1 (dist, analog, phaser, chorus), FX 2 (EQ, punch, delay), VELOCITY.
 Commands: `tools/gen_params.py` -> `vst/params.json`; `tools/make_layout.py` -> `vst/layout.conf`; `tools/preview.sh <name>` ->
 `vst/preview/<name>/page_N.png` (offline, no device); `tools/import_galaxpel.py [skin dir rml desc]` -> `pages.json` (any of the Osirus
-skins); `tools/make_assets.py` -> knob strip + browser tile; `tools/mock_skin.py` draws Trancy/Hoverland comparison pages (not shipped).
+skins); `tools/make_assets.py` -> knob strip + browser tile.
 User decision: **stay with Galaxpel** (Trancy = dark, clean sections but small labels; Hoverland = Galaxpel-like, largest labels).
 Known skin gaps: Patch Settings "Secondary output" / "Out balance" are baked art with no parameter; FILTER "Keyfollow base" and the arpeggiator
 "pattern" are knobs in dropdown sockets (no option list); the SYNC toggle covers the end of "SYNC 2-1"; MOD leans left on a Virus A; B/C-only panels

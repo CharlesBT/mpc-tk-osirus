@@ -10,7 +10,6 @@ k + 1 = the k-th popup of params.lock, the front end's order). Widgets marked wh
     python3 tools/make_tui.py --preview    # also docs/skin-preview/<tab>.png, composed offline (Titillium at the MPC's text scale)"""
 import hashlib, json, os, re, shutil, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFont
-from make_lite_skin import menu_regions, page_regions
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get("OSIRUS_SKIN_OUT", os.path.join(ROOT, "skins"))
@@ -37,6 +36,75 @@ ACCENT = (117, 167, 254)
 ACCENT_HI = (169, 200, 255)
 DISPLAY_INK = (121, 170, 255)
 DARK_TEXT = (17, 18, 22)
+
+
+def page_regions(image):
+    """Cut out large flat regions and keep the surrounding art at full resolution."""
+    grid = 8
+    min_flat_area = 12_288
+    xs = [*range(0, image.width, grid), image.width]
+    ys = [*range(0, image.height, grid), image.height]
+    rows = []
+    for top, bottom in zip(ys, ys[1:]):
+        row = []
+        for left, right in zip(xs, xs[1:]):
+            colours = image.crop((left, top, right, bottom)).getcolors(1)
+            row.append(colours[0][1] if colours else None)
+        rows.append(row)
+
+    def partition(left, top, right, bottom):
+        best_area = min_flat_area - 1
+        best = None
+        for first_row in range(top, bottom):
+            colours = rows[first_row][left:right]
+            for last_row in range(first_row, bottom):
+                if last_row > first_row:
+                    colours = [a if a == b else None for a, b in zip(colours, rows[last_row][left:right])]
+                if not any(colours):
+                    break
+                start = left
+                for end, next_colour in enumerate(colours[1:] + [None], left + 1):
+                    colour = colours[end - left - 1]
+                    if colour == next_colour:
+                        continue
+                    area = (xs[end] - xs[start]) * (ys[last_row + 1] - ys[first_row])
+                    if colour is not None and area > best_area:
+                        best_area = area
+                        best = (start, first_row, end, last_row + 1, colour)
+                    start = end
+        if best is None:
+            yield (xs[left], ys[top], xs[right], ys[bottom]), None
+            return
+
+        x0, y0, x1, y1, colour = best
+        yield (xs[x0], ys[y0], xs[x1], ys[y1]), colour
+        for rect in ((left, top, right, y0), (left, y0, x0, y1), (x1, y0, right, y1), (left, y1, right, bottom)):
+            if rect[0] < rect[2] and rect[1] < rect[3]:
+                yield from partition(*rect)
+
+    return partition(0, 0, len(xs) - 1, len(ys) - 1)
+
+
+def menu_regions(image):
+    """Keep rounded corners and the title as art, and draw the flat body natively."""
+    width, height = image.size
+    top, bottom = 44, height - 8
+    if width <= 4 or bottom <= top:
+        yield from page_regions(image)
+        return
+    interior = (2, top, width - 2, bottom)
+    colours = image.crop(interior).getcolors(1)
+    if not colours or colours[0][1][3] != 255:
+        yield from page_regions(image)
+        return
+
+    yield (0, 0, width, top), None
+    yield (0, bottom, width, height), None
+    yield interior, colours[0][1]
+    for left, right in ((0, 2), (width - 2, width)):
+        rect = (left, top, right, bottom)
+        edge = image.crop(rect).getcolors(1)
+        yield rect, edge[0][1] if edge and edge[0][1][3] == 255 else None
 
 
 def hexc(c, a=255):

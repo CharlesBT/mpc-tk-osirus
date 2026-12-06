@@ -11,4 +11,4 @@ docker image inspect mpc-vst-html-art >/dev/null 2>&1 || docker build -q -t mpc-
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/w -v "$MPC_VST":/mv:ro -w /w mpc-vst-html-art python3 /mv/tools/gen_vst.py vst/vst.json 2>&1 | grep -v "^warning: skin:" || true
 mkdir -p "$OUT"
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/w -v "$MPC_VST":/mv:ro -w /w python:3.11-slim sh -c \
-  "pip install -q --no-warn-script-location --target /tmp/p pillow >/dev/null 2>&1; PYTHONPATH=/tmp/p python3 /mv/tools/studio.py preview 'vst/build/skin/sd88me - VST - 0-TK-OSIRUS/Plugin Skins' -o $OUT/page_%d.png" | grep -v open
+  "pip install -q --no-warn-script-location --target /tmp/p pillow >/dev/null 2>&1; PYTHONPATH=/tmp/p python3 /mv/tools/studio.py preview 'vst/build/skin/TK - VST - OSIRUS/Plugin Skins' -o $OUT/page_%d.png" | grep -v open

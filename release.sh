@@ -11,9 +11,9 @@ MPC_VST="${MPC_VST:-$HOME/mpc-vst-plugins}"
 rm -rf "dist/0-TK-OSIRUS-$VER-mpc-aarch64.zip"
 EXTRA="$(mktemp -d)"; trap 'rm -rf "$EXTRA"' EXIT
 cp -r release/osirus/. "$EXTRA/"; cp LICENSE CREDITS.md "$EXTRA/"        # the installed plugin folder carries its licence and credits
-python3 "$MPC_VST/tools/release.py" --so vst/build/aarch64/osirus.so --skin "vst/build/skin/sd88me - VST - 0-TK-OSIRUS" \
+python3 "$MPC_VST/tools/release.py" --so vst/build/aarch64/osirus.so --skin "vst/build/skin/TK - VST - OSIRUS" \
   --entry vst/build/pluginlist-entry.xml --version "$VER" --extra "$EXTRA:osirus" \
-  --repo CharlesBT/mpc-tk-osirus --license GPL-3.0-only --id osirus --user-data osirus/roms --user-data osirus/banks --user-data osirus/favourites.dat --user-files release/userfiles.json --requires "your own Virus ROM (A, B or C)" -o dist
+  --repo CharlesBT/mpc-tk-osirus --license GPL-3.0-only --id osirus --user-data osirus/roms --user-data osirus/banks --user-data osirus/favourites.dat --user-data VST/osirus/roms --user-data VST/osirus/banks --user-data VST/osirus/favourites.dat --user-data osirus/.migrated-vst-layout --user-files release/userfiles.json --requires "your own Virus ROM (A, B or C)" --retire "sd88me - VST - 0-TK-OSIRUS" --asset-name 0-TK-OSIRUS -o dist
 python3 "$MPC_VST/tools/catalog_check.py" "dist/0-TK-OSIRUS-$VER-mpc-aarch64.zip" --catalog --expect-id osirus --expect-repo CharlesBT/mpc-tk-osirus
 # the package must carry no ROM: refuse anything that looks like one
 if python3 -I -m zipfile -l "dist/0-TK-OSIRUS-$VER-mpc-aarch64.zip" | grep -i -E '\.(bin|mid|syx|rom)\b' | grep -v "PUT_"; then

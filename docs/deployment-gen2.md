@@ -24,7 +24,7 @@ Review the test results before proceeding. Fix plugin failures before installati
 ```bash
 (
   set -euo pipefail
-  folder='build/sdk/sd88me - VST - Osirus'
+  folder='build/sdk/TK - VST - OSIRUS'
 
   ./build-sdk.sh
   python3 tools/validate_arm64.py "$folder" --strict
@@ -42,7 +42,7 @@ Review the test results before proceeding. Fix plugin failures before installati
 
 The ARM64 entry point runs the SDK checks with `file32` optional. Extract the selected ZIP into an empty staging directory under `build/`, then run `tools/validate_arm64.py` against the extracted plugin folder. Add `--params` when a dump from the same binary is available. Compare the SHA-256 of the binary specified by `file64` with the validated build. Check the Release identity `OsrS` and confirm the archive is free of ROMs, banks, favourites and test state. Text instructions shipped in the data directories can stay in the package. For OpenMPC, keep the catalog check result from `tools/package_catalog.sh`.
 
-For a **private Beta**, `./build-sdk.sh beta` produces `build/sdk/sd88me - VST - Osirus 2 Beta` with identity `OsrB`. Validate that directory separately and record the SHA-256 of `VST/osirus2beta-arm64.so`. The Beta directory may already contain the user's ROM. Use it only on the authorized test MPC with a dedicated test project. [Beta mode](../build-sdk.sh)
+For a **private Beta**, `./build-sdk.sh beta` produces `build/sdk/TK - VST - OSIRUS 2 Beta` with identity `OsrB`. Validate that directory separately and record the SHA-256 of `VST/osirus2beta-arm64.so`. The Beta directory may already contain the user's ROM. Use it only on the authorized test MPC with a dedicated test project. [Beta mode](../build-sdk.sh)
 
 ## 3. Back up and install on the MPC
 
@@ -50,7 +50,7 @@ Identify the MPC, volume and active directory. For an update, keep the existing 
 
 | Method | Procedure | Data directory |
 |---|---|---|
-| SDK, `VST2 Plugins` | Extract `Osirus-<version>-mpc-sdk.zip`, then copy the entire `sd88me - VST - Osirus` directory into `VST2 Plugins` at the root of the selected volume. Restore user data, restart MPC to reload the plugin and its skins, then open **External Plugins**. | `osirus/` beside the binary named by `file64`. The catalog-derived ZIP puts both at the plugin directory root. The unpackaged `build-sdk.sh` output puts them under `VST/`. |
+| SDK, `VST2 Plugins` | Extract `Osirus-<version>-mpc-sdk.zip`, then copy the entire `TK - VST - OSIRUS` directory into `VST2 Plugins` at the root of the selected volume. Restore user data, restart MPC to reload the plugin and its skins, then open **External Plugins**. | `osirus/` at the plugin directory root for every format. The plugin copies data from an existing `VST/osirus/` on first load. |
 | OpenMPC or `install.sh` | Select the local `Osirus-<version>-mpc-aarch64.zip` in OpenMPC Plugin Manager. For manual installation, follow `INSTALL.md` in the ZIP, check the `-t` option before running `install.sh` and plan to stop and restart MPC. The README uses `/nvme/Synths` as its Live III example. | `osirus/` inside the plugin directory. |
 
 Confirm that only one Release copy with identity `OsrS` is active. Check the destination binary's SHA-256 when access allows and record which file you checked. If installation fails, capture the manager or installer output, then check the plugin directory and registration before retrying.

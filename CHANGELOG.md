@@ -6,6 +6,14 @@
 
 - Update to Gearmulator 2.2.30 and carry forward the ARM64 JIT, DSP mappings, and sample-timed MIDI bridge. [Local migration checks](docs/tests/2026-12-06-gearmulator-2.2.30.md)
 
+- Build Galaxpel as the sole SDK skin and remove the standalone alternate skin generators. [Single-skin checks](docs/tests/2026-12-06-tk-single-skin.md)
+
+### MPC installation folder
+
+- Standardize the SDK data path at the plugin root and recover ROMs, banks and favourites from older SDK folders. [Data upgrade checks](docs/tests/2026-12-06-tk-data-layout.md)
+
+- Use TK - VST - OSIRUS for the SDK package. The MPC browser displays OSIRUS by TK. The VST identifier stays the same.
+
 ### Plugin name
 
 - Set the MPC browser name to `0-TK-OSIRUS` in the `mpc-tk-osirus` copy. [Name and package metadata checks](docs/tests/2026-12-06-tk-plugin-name.md)

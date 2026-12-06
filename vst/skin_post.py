@@ -13,7 +13,7 @@ for d in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "
 import xpl  # noqa: E402
 
 skin = sys.argv[1]
-name, vendor, so = "Osirus", "sd88me", "osirus.so"
+name, vendor, so = "OSIRUS", "TK", "osirus.so"
 uid = int.from_bytes(b"OsrS", "big")
 state = b'{"state_version":3,"bank":0,"preset":126}\0'
 dst = os.path.join(skin, "Presets", "0001-INIT.xpl")

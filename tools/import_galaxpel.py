@@ -2,7 +2,7 @@
 """Read the control positions of one of gearmulator's Osirus skins (default: Galaxpel, skin/galaxpel/VirusC_Galaxpel.rml, GPL-3.0) and write
 pages.json beside it: per page, each control's key (our params.json key, matched on the Virus parameter page+index), its kind and
 its box in the page image's own pixels. tools/make_layout.py scales that onto the MPC screen.
-    import_galaxpel.py [<skin dir> <rml file> [<parameterDescriptions json>]]    e.g. a Trancy or Hoverland skin folder"""
+    import_galaxpel.py [<skin dir> <rml file> [<parameterDescriptions json>]]"""
 import sys
 import json
 import os
